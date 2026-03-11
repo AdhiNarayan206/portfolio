@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Adhi Narayan — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;cursor:none!important}
+:root{--bg:#080808;--fg:#f0f0f0;--muted:#555;--border:#1e1e1e}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden}
+
+/* CURSOR */
+#cur{width:8px;height:8px;background:#fff;border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#ring{width:32px;height:32px;border:1px solid rgba(255,255,255,0.35);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--muted)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 4rem;border-bottom:1px solid var(--border);background:rgba(8,8,8,0.92);backdrop-filter:blur(10px)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.1em;color:var(--fg);text-decoration:none}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a,.nav-socials a{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-socials a:hover{color:var(--fg)}
+.nav-socials{display:flex;gap:1.5rem}
+
+/* SECTIONS */
+section{padding:7rem 4rem;max-width:1100px;margin:0 auto}
+.section-label{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:3rem;display:flex;align-items:center;gap:1rem}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);max-width:80px}
+
+/* HERO */
+#hero{height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px;max-width:1100px;margin:0 auto;padding-left:4rem;padding-right:4rem}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s ease forwards .2s}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,12vw,11rem);line-height:.9;letter-spacing:.02em;color:var(--fg);opacity:0;animation:fadeUp .8s ease forwards .4s}
+.hero-name span{display:block;color:var(--muted)}
+.hero-tagline{margin-top:2.5rem;font-size:1rem;color:var(--muted);max-width:480px;line-height:1.8;opacity:0;animation:fadeUp .8s ease forwards .6s}
+.hero-tagline strong{color:var(--fg);font-weight:400}
+.hero-cta{margin-top:3rem;display:flex;gap:1.5rem;opacity:0;animation:fadeUp .8s ease forwards .8s}
+.btn{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;padding:.8rem 1.8rem;text-decoration:none;border:1px solid var(--fg);color:var(--fg);transition:background .2s,color .2s}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn.ghost{border-color:var(--border);color:var(--muted)}
+.btn.ghost:hover{border-color:var(--fg);color:var(--fg);background:transparent}
+.hero-scroll{margin-top:4rem;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:1rem;opacity:0;animation:fadeUp .8s ease forwards 1s}
+.hero-scroll::before{content:'';width:1px;height:36px;background:var(--muted);animation:scrollLine 2s ease infinite}
+@keyframes scrollLine{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.about-text{font-size:1.02rem;line-height:1.9;color:var(--muted)}
+.about-text p+p{margin-top:1.2rem}
+.about-text strong{color:var(--fg);font-weight:400}
+.about-stats{display:flex;flex-direction:column;gap:2rem;border-left:1px solid var(--border);padding-left:3rem}
+.stat-number{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;line-height:1;color:var(--fg)}
+.stat-label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+
+/* PROJECTS */
+.projects-list{display:flex;flex-direction:column}
+.project-item{display:grid;grid-template-columns:60px 1fr auto;align-items:start;gap:2rem;padding:2.5rem 0;border-bottom:1px solid var(--border);text-decoration:none;color:inherit;transition:padding-left .3s ease}
+.project-item:first-child{border-top:1px solid var(--border)}
+.project-item:hover{padding-left:1rem}
+.project-num{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);padding-top:.3rem}
+.project-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.05em;color:var(--fg);margin-bottom:.5rem}
+.project-desc{font-size:.88rem;color:var(--muted);line-height:1.7;max-width:560px}
+.project-role{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--muted);margin-top:.8rem;text-transform:uppercase}
+.project-role span{color:var(--fg)}
+.project-tags{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;padding-top:.3rem}
+.tag{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:.2rem .6rem;white-space:nowrap}
+
+/* EXPERIENCE & EDUCATION */
+.exp-edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.exp-edu-col-label{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem}
+.timeline{display:flex;flex-direction:column}
+.timeline-item{padding:1.8rem 0;border-bottom:1px solid var(--border)}
+.timeline-item:first-child{border-top:1px solid var(--border)}
+.timeline-period{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.timeline-title{font-size:.95rem;color:var(--fg);margin-bottom:.2rem}
+.timeline-sub{font-size:.82rem;color:var(--muted)}
+.timeline-badge{display:inline-block;margin-top:.6rem;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);border:1px solid var(--border);padding:.2rem .6rem}
+
+/* STACK */
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.stack-category{padding:2rem;border:1px solid var(--border);margin:-1px 0 0 -1px}
+.stack-cat-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.stack-items{display:flex;flex-direction:column;gap:.6rem}
+.stack-item{font-size:.95rem;color:var(--fg);display:flex;align-items:center;gap:.7rem}
+.stack-item::before{content:'—';color:var(--muted);font-family:'DM Mono',monospace;font-size:.7rem}
+
+/* LEARNING */
+.learning-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.learning-card{border:1px solid var(--border);padding:2rem;transition:border-color .2s}
+.learning-card:hover{border-color:var(--fg)}
+.learning-icon{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.15em;color:var(--muted);margin-bottom:1.2rem}
+.learning-title{font-size:.95rem;color:var(--fg);margin-bottom:.5rem}
+.learning-desc{font-size:.82rem;color:var(--muted);line-height:1.7}
+
+/* CONTACT */
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.contact-text{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);line-height:1;letter-spacing:.02em;color:var(--fg)}
+.contact-text span{color:var(--muted)}
+.contact-links{display:flex;flex-direction:column;gap:1.5rem;padding-top:.5rem}
+.contact-link{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;transition:color .2s,padding-left .2s}
+.contact-link:hover{color:var(--fg);padding-left:.5rem}
+.contact-link .arrow{font-size:1rem;transition:transform .2s}
+.contact-link:hover .arrow{transform:translate(3px,-3px)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center}
+.footer-note{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:1.2rem 1.5rem}
+  .nav-links{display:none}
+  section{padding:5rem 1.5rem}
+  #hero{padding:6rem 1.5rem 3rem;height:auto;min-height:100vh}
+  .about-grid,.contact-inner,.exp-edu-grid{grid-template-columns:1fr;gap:3rem}
+  .about-stats{border-left:none;border-top:1px solid var(--border);padding-left:0;padding-top:2rem;flex-direction:row;flex-wrap:wrap}
+  .stack-grid{grid-template-columns:1fr 1fr}
+  .learning-grid{grid-template-columns:1fr}
+  .project-item{grid-template-columns:40px 1fr}
+  .project-tags{display:none}
+  footer{flex-direction:column;gap:1rem;text-align:center;padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="ring"></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">AN</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-socials">
+    <a href="mailto:adhinarayan206@gmail.com">Mail</a>
+    <a href="https://www.linkedin.com/in/adhinarayan2006/" target="_blank">LinkedIn</a>
+    <a href="https://github.com/AdhiNarayan206" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <h1 class="hero-name">Adhi<span>Narayan</span></h1>
+  <p class="hero-tagline">I build <strong>backend systems</strong> that actually work — REST APIs, relational databases, and <strong>ML pipelines</strong>. From fine-tuning LLMs to designing multi-table schemas, my focus is on the server side.</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn">View Projects</a>
+    <a href="#contact" class="btn ghost">Get in Touch</a>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">About</p>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm a <strong>2nd year B.Tech CSE (AI &amp; ML) student</strong> at <strong>College of Engineering Chengannur</strong>, Kerala, with a focus on backend engineering and machine learning. I enjoy building systems that solve real problems — not just making things look good.</p>
+      <p>Most of my work lives in <strong>Flask APIs</strong>, <strong>MySQL databases</strong>, and <strong>Python ML pipelines</strong>. I've fine-tuned a local LLM for financial recommendations, built dual-authentication banking flows, and designed full database schemas from scratch.</p>
+      <p>Currently serving as <strong>AI-IG Lead at GTech MuLearn CHN</strong> and looking for <strong>internship opportunities</strong> where I can contribute to real engineering challenges and keep growing as a developer.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Projects shipped</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2nd</div>
+        <div class="stat-label">Year of CS degree</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Things left to learn</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">Projects</p>
+  <div class="projects-list reveal">
+    <a href="https://github.com/AdhiNarayan206/BANK_SYSTEM_advanced" target="_blank" class="project-item">
+      <div class="project-num">01</div>
+      <div class="project-info">
+        <div class="project-title">Comet Bank OS v3.0</div>
+        <div class="project-desc">Full-stack banking system with joint accounts, dual-authentication for high-value transfers, AI spending analytics, fraud detection, and branch management.</div>
+        <div class="project-role">My role: <span>Backend · Database · REST API · Auth System</span></div>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Flask</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Python</span>
+      </div>
+    </a>
+    <a href="https://github.com/AdhiNarayan206/loan_approval_predicter" target="_blank" class="project-item">
+      <div class="project-num">02</div>
+      <div class="project-info">
+        <div class="project-title">Loan Approval Predictor</div>
+        <div class="project-desc">End-to-end ML system predicting loan approvals and recommending real bank products using a fine-tuned local LLM (loanexplorerV2) via Ollama.</div>
+        <div class="project-role">My role: <span>ML Pipeline · Flask API · LLM Fine-tuning · Ollama Integration</span></div>
+      </div>
+      <div class="project-tags">
+        <span class="tag">scikit-learn</span>
+        <span class="tag">Ollama</span>
+        <span class="tag">Flask</span>
+      </div>
+    </a>
+    <a href="https://github.com/AdhiNarayan206" target="_blank" class="project-item">
+      <div class="project-num">03</div>
+      <div class="project-info">
+        <div class="project-title">Blood Bank Management</div>
+        <div class="project-desc">Database-driven system for managing donors, blood inventory, health records, and hospital requests — built for a B.Tech Database Systems course.</div>
+        <div class="project-role">My role: <span>Backend · MySQL Schema · REST API · Analytics</span></div>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Flask</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Python</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- EXPERIENCE & EDUCATION -->
+<section id="experience">
+  <p class="section-label reveal">Experience &amp; Education</p>
+  <div class="exp-edu-grid reveal">
+    <div>
+      <div class="exp-edu-col-label">Experience</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-period">Jan 2026 — Present</div>
+          <div class="timeline-title">AI-IG Lead</div>
+          <div class="timeline-sub">GTech MuLearn CHN · Chengannur, Kerala</div>
+          <span class="timeline-badge">Current Role</span>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">2023</div>
+          <div class="timeline-title">Top 100 — Youth Ideathon</div>
+          <div class="timeline-sub">ThinkStartup &amp; CBSE · IIT Delhi</div>
+          <span class="timeline-badge">Achievement</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="exp-edu-col-label">Education</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-period">Sep 2024 — Jun 2028</div>
+          <div class="timeline-title">B.Tech — CSE (AI &amp; ML)</div>
+          <div class="timeline-sub">College of Engineering Chengannur</div>
+          <span class="timeline-badge">Current</span>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">Jun 2022 — May 2024</div>
+          <div class="timeline-title">Class 12 CBSE — Computer Science</div>
+          <div class="timeline-sub">Sree Narayana Central School</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">Jun 2021 — May 2022</div>
+          <div class="timeline-title">Class 10 CBSE</div>
+          <div class="timeline-sub">Gayathri Central School</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <p class="section-label reveal">Tech Stack</p>
+  <div class="stack-grid reveal">
+    <div class="stack-category">
+      <div class="stack-cat-label">Languages</div>
+      <div class="stack-items">
+        <div class="stack-item">Python</div>
+        <div class="stack-item">C</div>
+        <div class="stack-item">SQL</div>
+        <div class="stack-item">HTML / CSS / JS</div>
+      </div>
+    </div>
+    <div class="stack-category">
+      <div class="stack-cat-label">Backend &amp; DB</div>
+      <div class="stack-items">
+        <div class="stack-item">Flask</div>
+        <div class="stack-item">MySQL</div>
+        <div class="stack-item">REST APIs</div>
+        <div class="stack-item">Flask-CORS</div>
+      </div>
+    </div>
+    <div class="stack-category">
+      <div class="stack-cat-label">ML &amp; AI</div>
+      <div class="stack-items">
+        <div class="stack-item">scikit-learn</div>
+        <div class="stack-item">Pandas / NumPy</div>
+        <div class="stack-item">Ollama (LLM)</div>
+        <div class="stack-item">Chart.js</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING -->
+<section id="learning">
+  <p class="section-label reveal">Currently Learning</p>
+  <div class="learning-grid reveal">
+    <div class="learning-card">
+      <div class="learning-icon">01</div>
+      <div class="learning-title">Deep Learning &amp; Neural Networks</div>
+      <div class="learning-desc">Exploring architectures, training pipelines, and how to apply them to real-world problems.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-icon">02</div>
+      <div class="learning-title">Machine Learning (deeper)</div>
+      <div class="learning-desc">Going further into model evaluation, feature engineering, and production deployment.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-icon">03</div>
+      <div class="learning-title">FastAPI / Django</div>
+      <div class="learning-desc">Leveling up from Flask to production-grade Python web frameworks.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label reveal">Contact</p>
+  <div class="contact-inner reveal">
+    <div class="contact-text">Let's<br/><span>work</span><br/>together.</div>
+    <div class="contact-links">
+      <a href="mailto:adhinarayan206@gmail.com" class="contact-link">
+        <span>adhinarayan206@gmail.com</span><span class="arrow">↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/adhinarayan2006/" target="_blank" class="contact-link">
+        <span>LinkedIn</span><span class="arrow">↗</span>
+      </a>
+      <a href="https://github.com/AdhiNarayan206" target="_blank" class="contact-link">
+        <span>GitHub</span><span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-note">© 2026 Adhi Narayan</span>
+  <span class="footer-note">Built with HTML · CSS · JS</span>
+</footer>
+
+<script>
+// CURSOR
+const cur = document.getElementById('cur');
+const ring = document.getElementById('ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', function(e) {
+  mx = e.clientX;
+  my = e.clientY;
+  cur.style.left = mx + 'px';
+  cur.style.top = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button').forEach(function(el) {
+  el.addEventListener('mouseenter', function() {
+    ring.style.width = '48px';
+    ring.style.height = '48px';
+    ring.style.borderColor = 'rgba(255,255,255,0.8)';
+  });
+  el.addEventListener('mouseleave', function() {
+    ring.style.width = '32px';
+    ring.style.height = '32px';
+    ring.style.borderColor = 'rgba(255,255,255,0.35)';
+  });
+});
+
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry, i) {
+    if (entry.isIntersecting) {
+      setTimeout(function() {
+        entry.target.classList.add('visible');
+      }, i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+reveals.forEach(function(el) { observer.observe(el); });
+</script>
+</body>
+</html>
